@@ -1,27 +1,78 @@
-# Artificial Neural Network Classification
+# Artificial Neural Network Models
 
-This project contains TensorFlow/Keras experiments and applications for customer analytics. The main Streamlit app predicts customer churn, while the included notebook also covers estimated-salary regression.
+A TensorFlow/Keras project containing two neural network workflows:
 
-## Features
+- **Customer Churn Classification** - predicts whether a customer will leave the bank.
+- **Estimated Salary Regression** - predicts a customer's estimated salary from profile and account attributes.
 
-- Interactive customer churn prediction dashboard
-- Geography and gender preprocessing
-- Standard-scaled model inputs
-- Churn probability and risk classification
-- TensorFlow/Keras model experiments and saved artifacts
-- Salary regression notebook with train/test preprocessing
+The classification model is deployed through a Streamlit app. The regression model and training workflow are available in a Jupyter notebook.
+
+## Models
+
+### 1. Customer Churn Classification
+
+**Purpose:** Binary classification  
+**Target:** Customer churn (`1` = churn, `0` = remain)  
+**Model file:** `model.h5`
+
+The app accepts a customer's details, preprocesses the categorical and numerical features, and returns a churn probability. A probability above `0.5` is presented as high churn risk.
+
+#### Classification Inputs
+
+- Geography
+- Gender
+- Age
+- Tenure
+- Balance
+- Credit score
+- Estimated salary
+- Number of products
+- Credit card ownership
+- Active member status
+
+#### Classification Preprocessing
+
+- Gender is transformed with `label_encoder_gender.pkl`.
+- Geography is one-hot encoded with `onehot_encoder_geo.pkl`.
+- Features are ordered to match `scaler.pkl`.
+- The scaled feature vector is passed to `model.h5`.
+
+#### Run the Classification App
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL shown by Streamlit, usually `http://localhost:8501`.
+
+### 2. Estimated Salary Regression
+
+**Purpose:** Regression  
+**Target:** `EstimatedSalary`  
+**Model file:** `salary_regression_model.h5`
+
+The salary workflow uses customer demographic and account features to predict a continuous salary value. It is implemented in `salaryRegression.ipynb`.
+
+#### Regression Preprocessing
+
+- Gender is label encoded.
+- Geography is one-hot encoded.
+- The raw `Geography` text column is removed.
+- Data is split into training and test sets.
+- The scaler is fitted on training data only and reused for test data.
+- Encoders and the fitted scaler are saved as pickle files.
 
 ## Project Structure
 
 ```text
-app.py                          Streamlit churn-prediction app
+app.py                          Streamlit churn classification app
 model.h5                        Trained churn classification model
 salary_regression_model.h5      Trained salary regression model
-scaler.pkl                      Fitted churn/scaler preprocessing artifact
+scaler.pkl                      Fitted scaler/preprocessing artifact
 label_encoder.pkl               Gender encoder used in salary experiments
 label_encoder_gender.pkl        Gender encoder used by the churn app
 onehot_encoder_geo.pkl          Geography one-hot encoder
-Churn_Modelling.csv             Customer churn dataset
+Churn_Modelling.csv             Customer dataset
 experiments.ipynb               ANN training experiments
 prediction.ipynb                Churn prediction workflow
 salaryRegression.ipynb          Estimated-salary regression workflow
@@ -55,48 +106,13 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-## Run the Churn App
+## Notebooks
 
-From the project directory, run:
+- `experiments.ipynb` - trains and experiments with the neural network models.
+- `prediction.ipynb` - demonstrates the churn prediction workflow.
+- `salaryRegression.ipynb` - prepares data and trains or experiments with the estimated-salary regression model.
 
-```bash
-streamlit run app.py
-```
-
-Then open the local URL shown by Streamlit, usually `http://localhost:8501`.
-
-## Churn Prediction Flow
-
-1. Load `model.h5`, `scaler.pkl`, `label_encoder_gender.pkl`, and `onehot_encoder_geo.pkl`.
-2. Enter the customer's profile and account information.
-3. Encode gender and geography.
-4. Combine features in the exact order fitted by the scaler.
-5. Scale the input and run model inference.
-6. Display the churn probability. A probability above `0.5` is classified as high churn risk.
-
-## Churn Input Fields
-
-- Geography
-- Gender
-- Age
-- Tenure
-- Balance
-- Credit score
-- Estimated salary
-- Number of products
-- Credit card ownership
-- Active member status
-
-## Salary Regression Notebook
-
-Open `salaryRegression.ipynb` to run the salary model workflow. The notebook:
-
-- Loads `Churn_Modelling.csv`
-- Encodes gender and geography
-- Removes raw text columns from the feature matrix
-- Splits data into training and test sets
-- Fits scaling on training data only
-- Saves encoders and the scaler for reuse
+Run the notebooks from Jupyter or VS Code after activating the project environment.
 
 ## Model Artifacts
 
