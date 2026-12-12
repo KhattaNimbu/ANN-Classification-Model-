@@ -1,27 +1,32 @@
-# Customer Churn Prediction
+# Artificial Neural Network Classification
 
-A Streamlit application that predicts whether a bank customer is likely to leave using a trained TensorFlow neural network.
+This project contains TensorFlow/Keras experiments and applications for customer analytics. The main Streamlit app predicts customer churn, while the included notebook also covers estimated-salary regression.
 
 ## Features
 
-- Interactive customer profile and account form
+- Interactive customer churn prediction dashboard
 - Geography and gender preprocessing
 - Standard-scaled model inputs
 - Churn probability and risk classification
-- Responsive Streamlit dashboard with custom styling
+- TensorFlow/Keras model experiments and saved artifacts
+- Salary regression notebook with train/test preprocessing
 
 ## Project Structure
 
 ```text
-app.py                          Streamlit application
-model.h5                        Trained TensorFlow/Keras model
-scaler.pkl                      Fitted StandardScaler
-label_encoder_gender.pkl        Fitted gender label encoder
-onehot_encoder_geo.pkl          Fitted geography one-hot encoder
+app.py                          Streamlit churn-prediction app
+model.h5                        Trained churn classification model
+salary_regression_model.h5      Trained salary regression model
+scaler.pkl                      Fitted churn/scaler preprocessing artifact
+label_encoder.pkl               Gender encoder used in salary experiments
+label_encoder_gender.pkl        Gender encoder used by the churn app
+onehot_encoder_geo.pkl          Geography one-hot encoder
 Churn_Modelling.csv             Customer churn dataset
-experiments.ipynb               Model training experiments
-prediction.ipynb                Prediction workflow notebook
+experiments.ipynb               ANN training experiments
+prediction.ipynb                Churn prediction workflow
+salaryRegression.ipynb          Estimated-salary regression workflow
 requirements.txt                Python dependencies
+README.md                       Project documentation
 ```
 
 ## Requirements
@@ -32,6 +37,8 @@ requirements.txt                Python dependencies
 - pandas
 - numpy
 - scikit-learn
+- matplotlib
+- tensorboard
 
 ## Setup
 
@@ -48,7 +55,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-## Run the Application
+## Run the Churn App
 
 From the project directory, run:
 
@@ -58,16 +65,16 @@ streamlit run app.py
 
 Then open the local URL shown by Streamlit, usually `http://localhost:8501`.
 
-## How It Works
+## Churn Prediction Flow
 
-1. The app loads `model.h5`, the scaler, and both encoders.
-2. The user enters customer profile and account details.
-3. Geography is one-hot encoded and gender is label encoded.
-4. Features are combined in the exact order used by the scaler.
-5. The model returns a churn probability.
-6. A probability above `0.5` is classified as high churn risk.
+1. Load `model.h5`, `scaler.pkl`, `label_encoder_gender.pkl`, and `onehot_encoder_geo.pkl`.
+2. Enter the customer's profile and account information.
+3. Encode gender and geography.
+4. Combine features in the exact order fitted by the scaler.
+5. Scale the input and run model inference.
+6. Display the churn probability. A probability above `0.5` is classified as high churn risk.
 
-## Input Fields
+## Churn Input Fields
 
 - Geography
 - Gender
@@ -80,6 +87,21 @@ Then open the local URL shown by Streamlit, usually `http://localhost:8501`.
 - Credit card ownership
 - Active member status
 
-## Notes
+## Salary Regression Notebook
 
-Keep `model.h5`, `scaler.pkl`, `label_encoder_gender.pkl`, and `onehot_encoder_geo.pkl` in the project directory. The model and preprocessing objects must be compatible with the app's feature order.
+Open `salaryRegression.ipynb` to run the salary model workflow. The notebook:
+
+- Loads `Churn_Modelling.csv`
+- Encodes gender and geography
+- Removes raw text columns from the feature matrix
+- Splits data into training and test sets
+- Fits scaling on training data only
+- Saves encoders and the scaler for reuse
+
+## Model Artifacts
+
+Keep the saved model and preprocessing files in the project directory. The model and preprocessing objects must match the notebook or app's expected feature names and column order.
+
+## Repository
+
+GitHub: https://github.com/KhattaNimbu/ANN-Classification-Model-.git
